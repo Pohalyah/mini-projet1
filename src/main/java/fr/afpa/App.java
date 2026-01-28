@@ -35,15 +35,9 @@ public class App extends Application {
 
         currentRoom.createBorders();
 
-        Rectangle mur1 = new Rectangle(100, 50, Color.BROWN);
-        mur1.setLayoutX(400);
-        mur1.setLayoutY(300);
-        currentRoom.addObstacle(mur1);
+        currentRoom.addImageObstacle("/images/mur1.png", 400, 300, 200, 50);
 
-        Rectangle mur2 = new Rectangle(100, 50, Color.BROWN);
-        mur2.setLayoutX(35);
-        mur2.setLayoutY(100);
-        currentRoom.addObstacle(mur2);
+        currentRoom.addImageObstacle("/images/mur1.png", 200, 500, 50, 200);
 
         double transitionLargeur = 10;
         double transitionHauteur = 150;
@@ -70,6 +64,16 @@ public class App extends Application {
             public void handle(long now) {
 
                 Room currentRoom = roomManager.getCurrentRoom();
+
+                for (Monster monster : currentRoom.getMonsterManager().getMonsters()) {
+                    monster.wanderArround(currentRoom);
+
+                    if (monster.isOutOfBounds(currentRoom.getPane().getPrefWidth(),
+                            currentRoom.getPane().getPrefHeight())) {
+                        monster.move(-monster.getX(), -monster.getY());
+                    }
+
+                }
 
                 double vitesse = 5;
                 double moveX = 0, moveY = 0;
