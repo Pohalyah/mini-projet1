@@ -45,11 +45,11 @@ public class Room {
     public void addTransitionZone(double xTransition, double yTransition, double largeurTransition,
             double hauteurTransition, double moveX, double moveY) {
 
-        Rectangle transitionRect = new Rectangle(xTransition, yTransition, largeurTransition, hauteurTransition);
-        transitionRect.setFill(Color.BLACK);
-        transitions
-                .add(new TransitionZone(xTransition, yTransition, largeurTransition, hauteurTransition, moveX, moveY));
-        pane.getChildren().add(transitionRect);
+        TransitionZone transition = new TransitionZone(xTransition, yTransition, largeurTransition, hauteurTransition,
+                moveX, moveY);
+        transition.setFill(Color.BLACK);
+        transitions.add(transition);
+        pane.getChildren().add(transition);
     }
 
     public boolean isColliding(double x, double y, double largeur, double hauteur) {
@@ -64,25 +64,21 @@ public class Room {
     public void createBorders() {
         double thicknessWall = 5;
 
-        // Haut
         Rectangle rectangle1 = new Rectangle(pane.getPrefWidth(), thicknessWall);
         rectangle1.setLayoutX(0);
         rectangle1.setLayoutY(0);
         addObstacle(rectangle1);
 
-        // Gauche
         Rectangle rectangle2 = new Rectangle(thicknessWall, pane.getPrefHeight());
         rectangle2.setLayoutX(0);
         rectangle2.setLayoutY(0);
         addObstacle(rectangle2);
 
-        // Bas
         Rectangle rectangle3 = new Rectangle(pane.getPrefWidth(), thicknessWall);
         rectangle3.setLayoutX(0);
         rectangle3.setLayoutY(pane.getPrefHeight() - thicknessWall);
         addObstacle(rectangle3);
 
-        // Droite
         Rectangle rectangle4 = new Rectangle(thicknessWall, pane.getPrefHeight());
         rectangle4.setLayoutX(pane.getPrefWidth() - thicknessWall);
         rectangle4.setLayoutY(0);

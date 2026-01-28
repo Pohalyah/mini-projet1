@@ -21,10 +21,8 @@ public class RoomManager {
         Scene scene = joueur.getScene();
         scene.setRoot(newRoom.getPane());
 
-        // Ajouter le joueur dans la nouvelle salle
         newRoom.getPane().getChildren().add(joueur);
 
-        // Position par défaut du joueur (exemple : centre bas)
         joueur.setLayoutX((newRoom.getPane().getPrefWidth() - joueur.getFitWidth()) / 2);
         joueur.setLayoutY(newRoom.getPane().getPrefHeight() - joueur.getFitHeight() - 10);
     }

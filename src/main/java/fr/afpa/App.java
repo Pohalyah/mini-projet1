@@ -22,7 +22,6 @@ public class App extends Application {
 
         stage.setTitle("Link la bagarre");
 
-        // Joueur
         Image spriteJoueur = new Image(getClass().getResourceAsStream("/images/LinkIdle.png"));
         ImageView spriteJoueurMain = new ImageView(spriteJoueur);
         spriteJoueurMain.setFitWidth(32);
@@ -30,12 +29,10 @@ public class App extends Application {
 
         Set<KeyCode> touchesAppuyees = new HashSet<>();
 
-        // Salle initiale et manager
         Room startingRoom = new Room(1000, 800);
         RoomManager roomManager = new RoomManager(startingRoom);
         Room currentRoom = roomManager.getCurrentRoom();
 
-        // Murs et bordures
         currentRoom.createBorders();
 
         Rectangle mur1 = new Rectangle(100, 50, Color.BROWN);
@@ -48,15 +45,13 @@ public class App extends Application {
         mur2.setLayoutY(100);
         currentRoom.addObstacle(mur2);
 
-        // Zone de transition en haut
-        double transitionLargeur = 32;
-        double transitionHauteur = 5;
+        double transitionLargeur = 10;
+        double transitionHauteur = 150;
         double transitionX = (1000 - transitionLargeur) / 2;
-        double transitionY = 5;
-        currentRoom.addTransitionZone(transitionX, transitionY, transitionLargeur, transitionHauteur, transitionY,
-                transitionY);
+        double transitionY = 1;
+        currentRoom.addTransitionZone(transitionX, transitionY, transitionLargeur, transitionHauteur,
+                0, 0);
 
-        // Ajouter le joueur à la salle
         Pane pane = currentRoom.getPane();
         pane.getChildren().add(spriteJoueurMain);
         spriteJoueurMain.setLayoutX((1000 - 32) / 2);
@@ -64,21 +59,19 @@ public class App extends Application {
 
         Scene scene = new Scene(pane, 1000, 800);
 
-        // Input clavier
         scene.setOnKeyPressed(event -> touchesAppuyees.add(event.getCode()));
         scene.setOnKeyReleased(event -> touchesAppuyees.remove(event.getCode()));
 
         stage.setScene(scene);
         stage.show();
 
-        // AnimationTimer
         new AnimationTimer() {
             @Override
             public void handle(long now) {
 
                 Room currentRoom = roomManager.getCurrentRoom();
 
-                double vitesse = 3;
+                double vitesse = 5;
                 double moveX = 0, moveY = 0;
 
                 if (touchesAppuyees.contains(KeyCode.Z) && !touchesAppuyees.contains(KeyCode.S))
@@ -90,7 +83,6 @@ public class App extends Application {
                 if (touchesAppuyees.contains(KeyCode.D) && !touchesAppuyees.contains(KeyCode.Q))
                     moveX = 1;
 
-                // Diagonales
                 if (moveX != 0 && moveY != 0) {
                     moveX /= Math.sqrt(2);
                     moveY /= Math.sqrt(2);
@@ -99,7 +91,6 @@ public class App extends Application {
                 double nextX = spriteJoueurMain.getLayoutX() + moveX * vitesse;
                 double nextY = spriteJoueurMain.getLayoutY() + moveY * vitesse;
 
-                // Détection collision murs
                 if (!currentRoom.isColliding(nextX, spriteJoueurMain.getLayoutY(), spriteJoueurMain.getFitWidth(),
                         spriteJoueurMain.getFitHeight()))
                     spriteJoueurMain.setLayoutX(nextX);
@@ -108,19 +99,14 @@ public class App extends Application {
                         spriteJoueurMain.getFitHeight()))
                     spriteJoueurMain.setLayoutY(nextY);
 
-                // Détection zones de transition
                 for (TransitionZone transition : currentRoom.getTransitions()) {
                     if (spriteJoueurMain.getBoundsInParent().intersects(transition.getBoundsInParent())) {
 
-                        // Créer une nouvelle salle
                         Room newRoom = new Room(1000, 800);
                         newRoom.createBorders();
 
-                        // Exemple : zone de transition vers le bas de la salle suivante
-                        newRoom.addTransitionZone(484, 795, 100, 5, 0, 0);
-
                         roomManager.loadNextRoom(newRoom, spriteJoueurMain);
-                        return; // arrêter cette frame
+                        return;
                     }
                 }
             }
